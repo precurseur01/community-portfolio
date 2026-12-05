@@ -176,6 +176,18 @@
       "price": "Custom quote",
       "priceRange": "Monthly package"
     },
+    "service10": {
+      "title": "Web & App Development Training",
+      "subtitle": "Learn to build modern websites and apps",
+      "description": "Hands-on training program to master web and mobile development. From HTML/CSS/JS fundamentals to modern frameworks (React, Next.js), learn to build real projects and launch your dev career.",
+      "features": {
+        "feature1": "Progressive path from beginner to intermediate",
+        "feature2": "Real projects and professional portfolio",
+        "feature3": "1:1 mentoring and job readiness"
+      },
+      "price": "On application",
+      "priceRange": "Certified intensive program"
+    },
     "learnMore": "Learn more",
     "cta": "Book a free strategy session"
   },

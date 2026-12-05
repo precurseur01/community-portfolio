@@ -48,7 +48,8 @@ export default function Footer() {
     "services.service3.title",
     "services.service4.title",
     "services.service5.title",
-    "services.service6.title",
+    // "services.service6.title", // Développement Web & Applications — désactivé pour le moment
+    "services.service10.title",
     "services.service7.title",
   ];
 

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 export default function CaseStudies() {
   const { t } = useTranslation();
 
+  // Palette Playbook — 3 cas, 3 couleurs signature
   const cases = [
     {
       title: t('cases.case1.title'),
@@ -16,7 +17,10 @@ export default function CaseStudies() {
         { label: t('cases.case1.results.reach.label'), value: '150K', period: t('cases.case1.results.reach.period'), icon: BarChart3 },
       ],
       quote: t('cases.case1.quote'),
-      color: 'from-blue-600 to-blue-400'
+      color: 'from-violet-600 to-indigo-600',
+      accent: 'text-violet-400',
+      border: 'border-violet-500/20',
+      glow: 'shadow-violet-500/10',
     },
     {
       title: t('cases.case2.title'),
@@ -29,7 +33,10 @@ export default function CaseStudies() {
         { label: t('cases.case2.results.conversion.label'), value: '12%', period: t('cases.case2.results.conversion.period'), icon: BarChart3 },
       ],
       quote: t('cases.case2.quote'),
-      color: 'from-emerald-600 to-emerald-400'
+      color: 'from-cyan-600 to-teal-600',
+      accent: 'text-cyan-400',
+      border: 'border-cyan-500/20',
+      glow: 'shadow-cyan-500/10',
     },
     {
       title: t('cases.case3.title'),
@@ -42,73 +49,94 @@ export default function CaseStudies() {
         { label: t('cases.case3.results.sales.label'), value: '+45%', period: t('cases.case3.results.sales.period'), icon: BarChart3 },
       ],
       quote: t('cases.case3.quote'),
-      color: 'from-blue-500 to-emerald-500'
+      color: 'from-emerald-600 to-green-600',
+      accent: 'text-emerald-400',
+      border: 'border-emerald-500/20',
+      glow: 'shadow-emerald-500/10',
     },
   ];
 
   return (
     <section id="cases" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/30 to-transparent"></div>
+      {/* Ambient blobs Playbook */}
+      <div className="absolute top-1/3 -left-24 w-[420px] h-[420px] rounded-full bg-violet-600/8 blur-[110px] pointer-events-none" />
+      <div className="absolute bottom-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-cyan-500/8 blur-[110px] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-950/10 to-transparent pointer-events-none"></div>
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-            {t('cases.titlePrefix')} <span className="bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">{t('cases.titleGradient')}</span>
+          {/* Eyebrow violet */}
+          <div className="inline-flex items-center justify-center gap-3 mb-6">
+            <div className="w-8 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
+            <span className="text-xs font-body font-semibold text-violet-400 uppercase tracking-[0.2em]">
+              Case Studies
+            </span>
+            <div className="w-8 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
+          </div>
+
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6 text-foreground">
+            {t('cases.titlePrefix')}{' '}
+            <span className="italic bg-gradient-to-r from-violet-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+              {t('cases.titleGradient')}
+            </span>
           </h2>
-          <p className="text-xl text-foreground/80 max-w-2xl mx-auto">
+          <p className="font-body text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto">
             {t('cases.description')}
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-emerald-400 mx-auto rounded-full mt-6"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 mx-auto rounded-full mt-6"></div>
         </div>
 
         <div className="space-y-12">
           {cases.map((caseStudy, index) => (
             <div
               key={index}
-              className="group bg-card/60 backdrop-blur-sm border border-border rounded-3xl overflow-hidden hover:bg-card transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10"
+              className={`group relative bg-card/60 backdrop-blur-sm border ${caseStudy.border} rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-2xl ${caseStudy.glow} hover:-translate-y-1`}
             >
+              {/* Gradient top bar */}
+              <div className={`h-1 w-full bg-gradient-to-r ${caseStudy.color} opacity-70 group-hover:opacity-100 transition-opacity`} />
+
               <div className="grid lg:grid-cols-2 gap-8 p-8 lg:p-12">
                 <div className="space-y-6">
                   <div>
-                    <span className="inline-block px-4 py-1 bg-accent/15 rounded-full text-sm text-accent mb-4">
+                    <span className={`inline-flex items-center px-4 py-1 bg-card border ${caseStudy.border} rounded-full text-xs font-body font-semibold uppercase tracking-[0.15em] mb-4 ${caseStudy.accent}`}>
                       {caseStudy.category}
                     </span>
-                    <h3 className="text-3xl font-bold mb-4 text-foreground">{caseStudy.title}</h3>
+                    <h3 className="font-serif text-3xl sm:text-4xl leading-tight mb-4 text-foreground">{caseStudy.title}</h3>
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-semibold text-primary mb-2 uppercase tracking-wide">{t('cases.challenge')}</h4>
-                    <p className="text-foreground/80">{caseStudy.challenge}</p>
+                    <h4 className={`text-xs font-body font-semibold mb-2 uppercase tracking-[0.15em] ${caseStudy.accent}`}>{t('cases.challenge')}</h4>
+                    <p className="font-body text-foreground/80 leading-relaxed">{caseStudy.challenge}</p>
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-semibold text-accent mb-2 uppercase tracking-wide">{t('cases.strategy')}</h4>
-                    <p className="text-foreground/80">{caseStudy.strategy}</p>
+                    <h4 className={`text-xs font-body font-semibold mb-2 uppercase tracking-[0.15em] ${caseStudy.accent}`}>{t('cases.strategy')}</h4>
+                    <p className="font-body text-foreground/80 leading-relaxed">{caseStudy.strategy}</p>
                   </div>
 
-                  <div className="bg-secondary/30 border border-border rounded-xl p-6">
-                    <Quote size={24} className="text-primary mb-3" />
-                    <p className="text-foreground italic">{caseStudy.quote}</p>
+                  <div className="relative bg-secondary/30 border border-border rounded-2xl p-6">
+                    <Quote size={24} className={`${caseStudy.accent} mb-3`} />
+                    <p className="font-serif text-lg italic text-foreground leading-relaxed">{caseStudy.quote}</p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="text-sm font-semibold text-foreground mb-6 uppercase tracking-wide">{t('cases.results')}</h4>
+                  <h4 className="text-xs font-body font-semibold text-muted-foreground mb-6 uppercase tracking-[0.15em]">{t('cases.results')}</h4>
                   {caseStudy.results.map((result, idx) => {
                     const Icon = result.icon;
                     return (
                       <div
                         key={idx}
-                        className="bg-secondary/40 backdrop-blur-sm border border-border rounded-2xl p-6 hover:scale-105 transition-transform duration-300"
+                        className={`bg-card/70 backdrop-blur-sm border ${caseStudy.border} rounded-2xl p-6 hover:-translate-y-0.5 transition-transform duration-300`}
                       >
                         <div className="flex items-start gap-4">
-                          <div className={`w-12 h-12 bg-gradient-to-br ${caseStudy.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                            <Icon size={24} className="text-white" />
+                          <div className={`w-12 h-12 bg-gradient-to-br ${caseStudy.color} rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg`}>
+                            <Icon size={22} className="text-white" />
                           </div>
                           <div className="flex-1">
-                            <div className="text-3xl font-bold text-foreground mb-1">{result.value}</div>
-                            <div className="text-sm text-muted-foreground">{result.period}</div>
-                            <div className="text-xs text-muted-foreground mt-1">{result.label}</div>
+                            <div className={`font-serif text-3xl sm:text-4xl italic ${caseStudy.accent} mb-1`}>{result.value}</div>
+                            <div className="font-body text-sm text-muted-foreground">{result.period}</div>
+                            <div className="font-body text-xs text-muted-foreground mt-1">{result.label}</div>
                           </div>
                         </div>
                       </div>

@@ -1,6 +1,6 @@
 
 // Autres images existantes
-import logo from "../assets/img/logo.png";
+import logo from "../assets/img/newlogo (2).png";
 import logo1 from "../assets/img/logo1.png";
 // import whitelogo from "../assets/img/whitelogo.png";
 import img1 from "../assets/img/img1.webp";

@@ -176,6 +176,18 @@
             "price": "Sur devis",
             "priceRange": "Forfait mensuel"
         },
+        "service10": {
+            "title": "Formation Développement Web & Applications",
+            "subtitle": "Apprenez à créer des sites et apps modernes",
+            "description": "Programme de formation pratique pour maîtriser le développement web et mobile. De la base HTML/CSS/JS aux frameworks modernes (React, Next.js), apprenez à construire des projets réels et à lancer votre carrière dev.",
+            "features": {
+                "feature1": "Parcours progressif du débutant à l'intermédiaire",
+                "feature2": "Projets concrets et portfolio professionnel",
+                "feature3": "Mentorat 1:1 et préparation à l'emploi"
+            },
+            "price": "Sur candidature",
+            "priceRange": "Programme intensif certifiant"
+        },
         "learnMore": "En savoir plus",
         "cta": "Réserver une session stratégie gratuite"
     },

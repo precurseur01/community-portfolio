@@ -137,36 +137,34 @@ function App() {
                     {/* Legacy redirects */}
                     <Route path="/growth/formation" element={<Navigate to="/academy" replace />} />
                     <Route path="/growth/formation2" element={<Navigate to="/academy" replace />} />
+
+                    {/* Growth — pages marketing/vitrine (PUBLIC) */}
+                    <Route
+                        path="/growth"
+                        element={
+                            <MainLayout scrolled={scrolled}>
+                                <GrowthPlaybook />
+                            </MainLayout>
+                        }
+                    />
                     <Route
                         path="/growth/cm-curriculum"
                         element={
-                            <ProtectedRoute>
-                                <MainLayout scrolled={scrolled}>
-                                    <CMCurriculumPage />
-                                </MainLayout>
-                            </ProtectedRoute>
+                            <MainLayout scrolled={scrolled}>
+                                <CMCurriculumPage />
+                            </MainLayout>
                         }
                     />
                     <Route
                         path="/growth/cm-programs"
                         element={
-                            <ProtectedRoute>
-                                <MainLayout scrolled={scrolled}>
-                                    <CMProgramsPage />
-                                </MainLayout>
-                            </ProtectedRoute>
+                            <MainLayout scrolled={scrolled}>
+                                <CMProgramsPage />
+                            </MainLayout>
                         }
                     />
-                    <Route
-                        path="/growth"
-                        element={
-                            <ProtectedRoute>
-                                <MainLayout scrolled={scrolled}>
-                                    <GrowthPlaybook />
-                                </MainLayout>
-                            </ProtectedRoute>
-                        }
-                    />
+
+                    {/* Growth — modules pédagogiques (PROTÉGÉ) */}
                     <Route
                         path="/growth/Conversion"
                         element={

@@ -55,59 +55,74 @@ export default function Contact() {
 
     return (
         <section id="contact" className="py-24 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-emerald-950/10 to-transparent pointer-events-none" />
+            {/* Ambient blobs Playbook */}
+            <div className="absolute top-1/4 -left-24 w-[420px] h-[420px] rounded-full bg-violet-600/10 blur-[110px] pointer-events-none" />
+            <div className="absolute bottom-1/4 -right-24 w-[420px] h-[420px] rounded-full bg-cyan-500/10 blur-[110px] pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-950/10 to-transparent pointer-events-none" />
 
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
                 {/* Header */}
                 <div className="text-center mb-16">
-                    <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-foreground">
+                    {/* Eyebrow violet */}
+                    <div className="inline-flex items-center justify-center gap-3 mb-6">
+                        <div className="w-8 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
+                        <span className="text-xs font-body font-semibold text-violet-400 uppercase tracking-[0.2em]">
+                            Contact
+                        </span>
+                        <div className="w-8 h-px bg-gradient-to-r from-transparent via-violet-400 to-transparent" />
+                    </div>
+
+                    <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6 text-foreground">
                         {t('contact.titlePrefix')}{' '}
-                        <span className="bg-gradient-to-r from-blue-500 to-emerald-500 bg-clip-text text-transparent">
+                        <span className="italic bg-gradient-to-r from-violet-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
                             {t('contact.titleGradient')}
                         </span>
                         ?
                     </h2>
-                    <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    <p className="font-body text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
                         {t('contact.description')}
                     </p>
-                    <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-emerald-500 mx-auto rounded-full mt-6" />
+                    <div className="w-24 h-1 bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 mx-auto rounded-full mt-6" />
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
 
                     {/* ── Colonne gauche ── */}
                     <div className="space-y-8">
-                        <div className="bg-card border border-border rounded-3xl p-8 shadow-sm">
-                            <h3 className="text-2xl font-bold mb-6 text-foreground">{t('contact.connect.title')}</h3>
+                        <div className="relative bg-card/70 backdrop-blur-sm border border-violet-500/20 rounded-3xl p-8 shadow-sm">
+                            {/* Gradient top bar */}
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 via-cyan-500 to-emerald-500 opacity-70 rounded-t-3xl" />
+
+                            <h3 className="font-serif text-2xl sm:text-3xl mb-6 text-foreground">{t('contact.connect.title')}</h3>
 
                             {/* Email */}
                             <div className="space-y-4 mb-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <div className="w-12 h-12 bg-gradient-to-br from-violet-600 to-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-violet-500/20">
                                         <Mail size={22} className="text-white" />
                                     </div>
                                     <div>
-                                        <div className="text-xs text-muted-foreground font-medium uppercase tracking-wide">{t('contact.connect.emailLabel')}</div>
-                                        <div className="text-foreground font-semibold mt-0.5">{t('contact.connect.emailValue')}</div>
+                                        <div className="font-body text-xs text-muted-foreground font-medium uppercase tracking-[0.15em]">{t('contact.connect.emailLabel')}</div>
+                                        <div className="font-body text-foreground font-semibold mt-0.5">{t('contact.connect.emailValue')}</div>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Téléphone */}
                             <a href="tel:+237670616710" className="flex items-center gap-4 mb-6 group cursor-pointer">
-                                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                                <div className="w-12 h-12 bg-gradient-to-br from-cyan-600 to-teal-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
                                     <Phone size={22} className="text-white" />
                                 </div>
                                 <div>
-                                    <div className="text-xs text-muted-foreground font-medium uppercase tracking-wide">{t('contact.connect.phone')}</div>
-                                    <div className="text-foreground font-semibold mt-0.5">+237 670616710</div>
+                                    <div className="font-body text-xs text-muted-foreground font-medium uppercase tracking-[0.15em]">{t('contact.connect.phone')}</div>
+                                    <div className="font-body text-foreground font-semibold mt-0.5">+237 670616710</div>
                                 </div>
                             </a>
 
                             {/* Réseaux sociaux */}
                             <div className="pt-5 border-t border-border">
-                                <h4 className="text-sm font-semibold text-foreground mb-4">{t('contact.connect.followTitle')}</h4>
+                                <h4 className="font-body text-sm font-semibold text-foreground mb-4">{t('contact.connect.followTitle')}</h4>
                                 <div className="flex gap-3">
                                     {socialLinks.map((social, index) => {
                                         const Icon = social.icon;
@@ -115,7 +130,7 @@ export default function Contact() {
                                             <a
                                                 key={index}
                                                 href={social.url}
-                                                className={`w-11 h-11 bg-secondary hover:bg-muted border border-border rounded-xl flex items-center justify-center text-muted-foreground transition-all duration-200 ${social.color} hover:scale-105 cursor-pointer`}
+                                                className={`w-11 h-11 bg-card border border-violet-500/15 hover:border-violet-500/40 hover:bg-violet-500/5 rounded-2xl flex items-center justify-center text-muted-foreground transition-all duration-200 ${social.color} hover:-translate-y-0.5 cursor-pointer`}
                                                 aria-label={t(`contact.connect.socialLinks.${social.key}`)}
                                             >
                                                 <Icon size={18} />
@@ -126,12 +141,12 @@ export default function Contact() {
                             </div>
 
                             {/* Pourquoi nous */}
-                            <div className="mt-6 p-5 bg-muted/50 rounded-2xl border border-border">
-                                <h4 className="font-semibold mb-3 text-primary text-sm">{t('contact.whyWorkWithMe.title')}</h4>
-                                <ul className="space-y-2 text-sm text-muted-foreground">
+                            <div className="mt-6 p-5 bg-violet-500/5 rounded-2xl border border-violet-500/15">
+                                <h4 className="font-body font-semibold mb-3 text-violet-400 text-sm uppercase tracking-[0.12em]">{t('contact.whyWorkWithMe.title')}</h4>
+                                <ul className="space-y-2 font-body text-sm text-muted-foreground">
                                     {Object.values(t('contact.whyWorkWithMe.features', { returnObjects: true })).map((feature, idx) => (
                                         <li key={idx} className="flex items-start gap-2.5">
-                                            <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2 flex-shrink-0" />
+                                            <div className="w-1.5 h-1.5 bg-gradient-to-br from-violet-400 to-cyan-400 rounded-full mt-2 flex-shrink-0" />
                                             <span>{feature as string}</span>
                                         </li>
                                     ))}
@@ -145,11 +160,13 @@ export default function Contact() {
                         <form
                             ref={formRef}
                             onSubmit={handleSubmit}
-                            className="bg-card border border-border rounded-3xl p-8 space-y-5 shadow-sm"
+                            className="relative bg-card/70 backdrop-blur-sm border border-cyan-500/20 rounded-3xl p-8 space-y-5 shadow-sm"
                         >
+                            {/* Gradient top bar */}
+                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-emerald-500 to-violet-500 opacity-70 rounded-t-3xl" />
                             {/* Nom */}
                             <div>
-                                <label htmlFor="contact-name" className="block text-sm font-semibold text-foreground mb-1.5">
+                                <label htmlFor="contact-name" className="block font-body text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-[0.12em]">
                                     {t('contact.form.nameLabel')}
                                 </label>
                                 <input
@@ -161,13 +178,13 @@ export default function Contact() {
                                     value={formData.name}
                                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                     placeholder={t('contact.form.namePlaceholder')}
-                                    className="w-full px-4 py-3 bg-background border border-input rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full px-4 py-3 bg-background border border-input rounded-2xl font-body text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                                 />
                             </div>
 
                             {/* Email */}
                             <div>
-                                <label htmlFor="contact-email" className="block text-sm font-semibold text-foreground mb-1.5">
+                                <label htmlFor="contact-email" className="block font-body text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-[0.12em]">
                                     {t('contact.form.emailLabel')}
                                 </label>
                                 <input
@@ -179,13 +196,13 @@ export default function Contact() {
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                     placeholder={t('contact.form.emailPlaceholder')}
-                                    className="w-full px-4 py-3 bg-background border border-input rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full px-4 py-3 bg-background border border-input rounded-2xl font-body text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                                 />
                             </div>
 
                             {/* Message */}
                             <div>
-                                <label htmlFor="contact-message" className="block text-sm font-semibold text-foreground mb-1.5">
+                                <label htmlFor="contact-message" className="block font-body text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-[0.12em]">
                                     {t('contact.form.messageLabel')}
                                 </label>
                                 <textarea
@@ -197,7 +214,7 @@ export default function Contact() {
                                     value={formData.message}
                                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                     placeholder={t('contact.form.messagePlaceholder')}
-                                    className="w-full px-4 py-3 bg-background border border-input rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed resize-none"
+                                    className="w-full px-4 py-3 bg-background border border-input rounded-2xl font-body text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed resize-none"
                                 />
                             </div>
 
@@ -205,7 +222,7 @@ export default function Contact() {
                             <button
                                 type="submit"
                                 disabled={isDisabled}
-                                className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 text-white rounded-xl font-semibold text-sm hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none cursor-pointer"
+                                className="w-full px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-2xl font-body font-semibold text-sm hover:shadow-xl hover:shadow-violet-500/30 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none cursor-pointer"
                             >
                                 {status === 'sending' && (
                                     <>
