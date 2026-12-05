@@ -33,6 +33,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Timeout de sécurité — si Supabase ne répond pas en 4s, on débloque l'UI
+    const safetyTimer = setTimeout(() => setLoading(false), 4000);
+
     // Récupère la session initiale de façon défensive
     supabase.auth.getSession()
       .then(({ data: { session } }) => {
@@ -43,6 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // Supabase non configuré ou erreur réseau — on ignore silencieusement
       })
       .finally(() => {
+        clearTimeout(safetyTimer);
         setLoading(false);
       });
 
@@ -50,10 +54,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
       setUser(session?.user ?? null);
+      clearTimeout(safetyTimer);
       setLoading(false);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      clearTimeout(safetyTimer);
+      subscription.unsubscribe();
+    };
   }, []);
 
   const signIn = useCallback(async (email: string, password: string): Promise<AuthResult> => {

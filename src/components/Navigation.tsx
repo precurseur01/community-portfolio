@@ -429,31 +429,34 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
             </button>
 
             {/* Auth buttons / UserMenu */}
-            {!loading && (
-              user ? (
-                <UserMenu />
-              ) : (
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={onOpenLogin}
-                    className="group flex items-center gap-2 text-[12.5px] font-body font-medium text-foreground/70 hover:text-foreground px-3.5 py-2 h-9 rounded-full transition-all duration-200 hover:bg-foreground/5 cursor-pointer"
-                  >
-                    <LogIn size={13} />
-                    {t('nav.login')}
-                    <kbd className="hidden group-hover:inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded border border-border bg-foreground/5 font-mono text-[9px] font-semibold">L</kbd>
-                  </button>
-                  <button
-                    onClick={onOpenSignup}
-                    className="relative flex items-center gap-1.5 text-[12.5px] font-body font-semibold text-white bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 bg-[length:200%_100%] bg-[position:0%_0%] hover:bg-[position:100%_0%] px-4 h-9 rounded-full shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 hover:-translate-y-0.5 active:scale-95 transition-[background-position,box-shadow,transform] duration-500 cursor-pointer overflow-hidden group"
-                  >
-                    {/* Shine sweep */}
-                    <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                    <UserPlus size={13} className="relative" />
-                    <span className="relative">{t('nav.signup')}</span>
-                    <ArrowUpRight size={13} className="relative transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </div>
-              )
+            {loading ? (
+              <div className="flex items-center gap-2">
+                <div className="w-16 h-9 rounded-full bg-foreground/5 animate-pulse" />
+                <div className="w-20 h-9 rounded-full bg-violet-500/15 animate-pulse" />
+              </div>
+            ) : user ? (
+              <UserMenu />
+            ) : (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={onOpenLogin}
+                  className="group flex items-center gap-2 text-[12.5px] font-body font-medium text-foreground/70 hover:text-foreground px-3.5 py-2 h-9 rounded-full transition-all duration-200 hover:bg-foreground/5 cursor-pointer"
+                >
+                  <LogIn size={13} />
+                  {t('nav.login')}
+                  <kbd className="hidden group-hover:inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded border border-border bg-foreground/5 font-mono text-[9px] font-semibold">L</kbd>
+                </button>
+                <button
+                  onClick={onOpenSignup}
+                  className="relative flex items-center gap-1.5 text-[12.5px] font-body font-semibold text-white bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 bg-[length:200%_100%] bg-[position:0%_0%] hover:bg-[position:100%_0%] px-4 h-9 rounded-full shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 hover:-translate-y-0.5 active:scale-95 transition-[background-position,box-shadow,transform] duration-500 cursor-pointer overflow-hidden group"
+                >
+                  {/* Shine sweep */}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                  <UserPlus size={13} className="relative" />
+                  <span className="relative">{t('nav.signup')}</span>
+                  <ArrowUpRight size={13} className="relative transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </div>
             )}
           </div>
 
@@ -641,47 +644,50 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
             <div className={`mt-8 space-y-4 transform transition-all duration-500 ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'} delay-500`}>
               <div className="h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
 
-              {!loading && (
-                user ? (
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-4 rounded-2xl bg-card/60 backdrop-blur-sm border border-violet-500/15">
-                      <div className="w-11 h-11 rounded-full bg-gradient-to-br from-violet-500 via-cyan-500 to-emerald-500 flex items-center justify-center text-white font-serif italic text-xl shadow-lg shadow-violet-500/20 flex-shrink-0">
-                        {initial}
-                      </div>
-                      <div className="overflow-hidden">
-                        <p className="font-body text-sm font-semibold text-foreground">{displayName}</p>
-                        <p className="font-body text-xs text-muted-foreground truncate">{user.email}</p>
-                      </div>
+              {loading ? (
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="h-14 rounded-2xl bg-foreground/5 animate-pulse" />
+                  <div className="h-14 rounded-2xl bg-violet-500/15 animate-pulse" />
+                </div>
+              ) : user ? (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-4 rounded-2xl bg-card/60 backdrop-blur-sm border border-violet-500/15">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-violet-500 via-cyan-500 to-emerald-500 flex items-center justify-center text-white font-serif italic text-xl shadow-lg shadow-violet-500/20 flex-shrink-0">
+                      {initial}
                     </div>
-                    <button
-                      onClick={async () => {
-                        await signOut();
-                        setIsOpen(false);
-                      }}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border border-red-500/30 text-red-400 font-body font-medium hover:bg-red-500/10 transition-all cursor-pointer"
-                    >
-                      <LogOut size={16} />
-                      {t('nav.logout')}
-                    </button>
+                    <div className="overflow-hidden">
+                      <p className="font-body text-sm font-semibold text-foreground">{displayName}</p>
+                      <p className="font-body text-xs text-muted-foreground truncate">{user.email}</p>
+                    </div>
                   </div>
-                ) : (
-                  <div className="grid grid-cols-2 gap-3">
-                    <button
-                      onClick={() => { setIsOpen(false); onOpenLogin(); }}
-                      className="flex items-center justify-center gap-2 py-3.5 rounded-2xl border border-violet-500/20 text-foreground font-body font-semibold hover:bg-violet-500/5 hover:border-violet-500/40 transition-all cursor-pointer"
-                    >
-                      <LogIn size={16} />
-                      {t('nav.login')}
-                    </button>
-                    <button
-                      onClick={() => { setIsOpen(false); onOpenSignup(); }}
-                      className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-body font-semibold shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 transition-all cursor-pointer"
-                    >
-                      <UserPlus size={16} />
-                      {t('nav.signup')}
-                    </button>
-                  </div>
-                )
+                  <button
+                    onClick={async () => {
+                      await signOut();
+                      setIsOpen(false);
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border border-red-500/30 text-red-400 font-body font-medium hover:bg-red-500/10 transition-all cursor-pointer"
+                  >
+                    <LogOut size={16} />
+                    {t('nav.logout')}
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    onClick={() => { setIsOpen(false); onOpenLogin(); }}
+                    className="flex items-center justify-center gap-2 py-3.5 rounded-2xl border border-violet-500/20 text-foreground font-body font-semibold hover:bg-violet-500/5 hover:border-violet-500/40 transition-all cursor-pointer"
+                  >
+                    <LogIn size={16} />
+                    {t('nav.login')}
+                  </button>
+                  <button
+                    onClick={() => { setIsOpen(false); onOpenSignup(); }}
+                    className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-body font-semibold shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 transition-all cursor-pointer"
+                  >
+                    <UserPlus size={16} />
+                    {t('nav.signup')}
+                  </button>
+                </div>
               )}
 
               <a
