@@ -157,7 +157,7 @@ export default function GrowthPlaybook() {
         }
 
         .number-stroke {
-          -webkit-text-stroke: 1px rgba(255,255,255,0.08);
+          -webkit-text-stroke: 1px hsl(var(--foreground) / 0.12);
           color: transparent;
         }
 
@@ -193,7 +193,7 @@ export default function GrowthPlaybook() {
                                 </span>
                             </div>
 
-                            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] mb-6">
+                            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-foreground leading-[1.05] mb-6">
                                 Growth
                                 <br />
                                 <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400">
@@ -313,7 +313,7 @@ export default function GrowthPlaybook() {
                             <span className="text-xs font-body text-muted-foreground uppercase tracking-[0.2em]">Curriculum</span>
                         </div>
                         <div className="flex flex-col md:flex-row md:items-end gap-4 justify-between">
-                            <h2 className="font-serif text-4xl md:text-5xl text-white">
+                            <h2 className="font-serif text-4xl md:text-5xl text-foreground">
                                 Les 4 modules<br />
                                 <span className="italic text-muted-foreground">du Playbook</span>
                             </h2>
@@ -358,7 +358,7 @@ export default function GrowthPlaybook() {
                                     {/* Text */}
                                     <div className="mb-5">
                                         <div className="text-xs font-body text-muted-foreground uppercase tracking-widest mb-1.5">Module {mod.number}</div>
-                                        <h3 className="font-serif text-xl text-white font-700 mb-1 group-hover:text-white transition-colors">
+                                        <h3 className="font-serif text-xl text-foreground font-700 mb-1 group-hover:text-foreground transition-colors">
                                             {mod.title}
                                         </h3>
                                         <p className="text-sm font-body italic text-muted-foreground mb-3">{mod.tagline}</p>
@@ -415,7 +415,7 @@ export default function GrowthPlaybook() {
                         <Flame size={13} />
                         Prêt à convertir ?
                     </div>
-                    <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">
+                    <h2 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
                         Démarrez avec<br />
                         <span className="italic text-muted-foreground">le module 01</span>
                     </h2>

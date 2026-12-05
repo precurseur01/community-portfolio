@@ -101,7 +101,8 @@ export default function BrandLoader({ onComplete }: { onComplete?: () => void })
           </div>
         </div>
 
-        {/* Brand name + status */}
+        {/* Brand name + status — commentés, l'animation seule s'exprime */}
+        {/*
         <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <h1 style={{
             fontSize: '20px', lineHeight: '28px', fontWeight: 700,
@@ -132,10 +133,12 @@ export default function BrandLoader({ onComplete }: { onComplete?: () => void })
             </div>
           </div>
         </div>
+        */}
 
       </main>
 
-      {/* Footer */}
+      {/* Footer — commenté, l'animation seule s'exprime */}
+      {/*
       <footer style={{
         position: 'fixed', bottom: 0, left: 0,
         width: '100%', padding: '1.5rem', textAlign: 'center', zIndex: 20,
@@ -158,6 +161,7 @@ export default function BrandLoader({ onComplete }: { onComplete?: () => void })
           © {new Date().getFullYear()} Free Digital Solutions. Precision &amp; Vitality in Motion.
         </p>
       </footer>
+      */}
     </div>
   );
 }
