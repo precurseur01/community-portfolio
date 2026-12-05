@@ -883,6 +883,7 @@
     "forgotPassword": "Forgot password?",
     "backToLogin": "Back to sign in",
     "continueWithGoogle": "Continue with Google",
+    "connectingGoogle": "Connecting to Google…",
     "or": "or",
     "noAccount": "Don't have an account yet?",
     "createAccount": "Create an account",

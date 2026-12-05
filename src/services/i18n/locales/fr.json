@@ -853,6 +853,7 @@
         "forgotPassword": "Mot de passe oublié ?",
         "backToLogin": "Retour à la connexion",
         "continueWithGoogle": "Continuer avec Google",
+        "connectingGoogle": "Connexion à Google…",
         "or": "ou",
         "noAccount": "Pas encore de compte ?",
         "createAccount": "Créer un compte",
