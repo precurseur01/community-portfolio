@@ -187,7 +187,7 @@ export default function QuizResults({
               boxShadow: '0 2px 12px rgba(0,0,0,0.3)',
             }}
           >
-            <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '14px', fontFamily: 'Manrope, sans-serif', letterSpacing: '0.05em' }}>
+            <span style={{ color: '#ffffff', fontWeight: 700, fontSize: '14px', fontFamily: 'Inter, sans-serif', letterSpacing: '0.05em' }}>
               Bulletin d'examen
             </span>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -198,7 +198,7 @@ export default function QuizResults({
                   padding: '7px 14px', borderRadius: '8px',
                   backgroundColor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
                   color: '#ffffff', fontSize: '13px', fontWeight: 600,
-                  cursor: 'pointer', fontFamily: 'Manrope, sans-serif',
+                  cursor: 'pointer', fontFamily: 'Inter, sans-serif',
                 }}
               >
                 <Printer size={14} /> Imprimer
@@ -213,7 +213,7 @@ export default function QuizResults({
                   color: '#ffffff', fontSize: '13px', fontWeight: 600,
                   cursor: downloading ? 'not-allowed' : 'pointer',
                   opacity: downloading ? 0.6 : 1,
-                  fontFamily: 'Manrope, sans-serif',
+                  fontFamily: 'Inter, sans-serif',
                 }}
               >
                 <Download size={14} /> {downloading ? 'Génération...' : 'Télécharger PDF'}
@@ -261,19 +261,19 @@ export default function QuizResults({
                   style={{ width: '52px', height: '52px', objectFit: 'contain', flexShrink: 0 }}
                 />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.15em', color: '#00668a', textTransform: 'uppercase', fontFamily: 'Manrope, sans-serif' }}>
+                  <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.15em', color: '#00668a', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif' }}>
                     Free Digital Solutions
                   </div>
-                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#1a1c1e', marginTop: '2px', fontFamily: 'Manrope, sans-serif' }}>
+                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#1a1c1e', marginTop: '2px', fontFamily: 'Inter, sans-serif' }}>
                     {examTitle}
                   </div>
                   {examSubtitle && (
-                    <div style={{ fontSize: '11px', fontWeight: 600, color: '#00668a', marginTop: '2px', fontFamily: 'Manrope, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 600, color: '#00668a', marginTop: '2px', fontFamily: 'Inter, sans-serif', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                       {examSubtitle}
                     </div>
                   )}
                 </div>
-                <div style={{ textAlign: 'right', fontSize: '10px', color: '#6e7880', fontFamily: 'Manrope, sans-serif' }}>
+                <div style={{ textAlign: 'right', fontSize: '10px', color: '#6e7880', fontFamily: 'Inter, sans-serif' }}>
                   <div style={{ fontWeight: 600, color: '#1a1c1e' }}>{today}</div>
                   <div style={{ marginTop: '2px' }}>Bulletin officiel</div>
                 </div>
@@ -284,7 +284,7 @@ export default function QuizResults({
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 backgroundColor: '#f3f3f6', borderRadius: '6px',
                 padding: '10px 16px', marginBottom: '16px',
-                fontFamily: 'Manrope, sans-serif',
+                fontFamily: 'Inter, sans-serif',
               }}>
                 <div>
                   <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6e7880' }}>Candidat</div>
@@ -302,18 +302,18 @@ export default function QuizResults({
                 borderRadius: '8px', padding: '16px', marginBottom: '20px',
                 backgroundColor: passed ? 'rgba(80,188,116,0.04)' : 'rgba(239,68,68,0.04)',
               }}>
-                <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#6e7880', marginBottom: '10px', fontFamily: 'Manrope, sans-serif' }}>
+                <div style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#6e7880', marginBottom: '10px', fontFamily: 'Inter, sans-serif' }}>
                   Résultat final
                 </div>
                 <div style={{ display: 'flex', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>
                   <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: '28px', fontWeight: 800, color: '#1a1c1e', fontFamily: 'Manrope, sans-serif', lineHeight: 1 }}>
+                    <div style={{ fontSize: '28px', fontWeight: 800, color: '#1a1c1e', fontFamily: 'Inter, sans-serif', lineHeight: 1 }}>
                       {score}/{questions.length}
                     </div>
                     <div style={{ fontSize: '9px', color: '#6e7880', marginTop: '3px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Score</div>
                   </div>
                   <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: '28px', fontWeight: 800, color: passedColor, fontFamily: 'Manrope, sans-serif', lineHeight: 1 }}>
+                    <div style={{ fontSize: '28px', fontWeight: 800, color: passedColor, fontFamily: 'Inter, sans-serif', lineHeight: 1 }}>
                       {pct}%
                     </div>
                     <div style={{ fontSize: '9px', color: '#6e7880', marginTop: '3px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Pourcentage</div>
@@ -321,7 +321,7 @@ export default function QuizResults({
                   <div style={{ flex: 1 }}>
                     <div style={{
                       display: 'inline-block', padding: '5px 14px', borderRadius: '999px',
-                      fontWeight: 700, fontSize: '11px', fontFamily: 'Manrope, sans-serif',
+                      fontWeight: 700, fontSize: '11px', fontFamily: 'Inter, sans-serif',
                       backgroundColor: passedColor, color: '#ffffff',
                     }}>
                       {passed ? '✓ RÉUSSI' : '✗ À RETRAVAILLER'}
@@ -338,7 +338,7 @@ export default function QuizResults({
                 <div style={{
                   fontSize: '10px', fontWeight: 700, letterSpacing: '0.15em',
                   textTransform: 'uppercase', color: '#6e7880', marginBottom: '10px',
-                  fontFamily: 'Manrope, sans-serif', borderBottom: '1px solid #e2e2e5', paddingBottom: '6px',
+                  fontFamily: 'Inter, sans-serif', borderBottom: '1px solid #e2e2e5', paddingBottom: '6px',
                 }}>
                   Corrigé détaillé — {questions.length} questions
                 </div>
@@ -362,12 +362,12 @@ export default function QuizResults({
                           backgroundColor: isCorrect ? '#50BC74' : '#ef4444',
                           color: '#fff', fontSize: '9px', fontWeight: 700,
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          fontFamily: 'Manrope, sans-serif',
+                          fontFamily: 'Inter, sans-serif',
                         }}>
                           {isCorrect ? '✓' : '✗'}
                         </span>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: '9px', fontWeight: 700, color: '#6e7880', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'Manrope, sans-serif' }}>
+                          <div style={{ fontSize: '9px', fontWeight: 700, color: '#6e7880', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'Inter, sans-serif' }}>
                             Question {qi + 1}
                           </div>
                           {contextLines.length > 0 && (
@@ -397,7 +397,7 @@ export default function QuizResults({
                                   border: `1px solid ${borderColor}`,
                                   backgroundColor: bgColor,
                                 }}>
-                                  <span style={{ flexShrink: 0, fontSize: '9px', fontWeight: 700, color: isRight ? '#006d37' : isUser ? '#ef4444' : '#6e7880', fontFamily: 'Manrope, sans-serif', minWidth: '12px' }}>
+                                  <span style={{ flexShrink: 0, fontSize: '9px', fontWeight: 700, color: isRight ? '#006d37' : isUser ? '#ef4444' : '#6e7880', fontFamily: 'Inter, sans-serif', minWidth: '12px' }}>
                                     {letter}.
                                   </span>
                                   <span style={{ fontSize: '9.5px', color: textColor, fontWeight, lineHeight: '1.4', flex: 1 }}>{opt}</span>
@@ -425,11 +425,11 @@ export default function QuizResults({
                     alt="Free Digital Solutions"
                     style={{ width: '22px', height: '22px', objectFit: 'contain' }}
                   />
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#00668a', fontFamily: 'Manrope, sans-serif', letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#00668a', fontFamily: 'Inter, sans-serif', letterSpacing: '0.05em' }}>
                     Free Digital Solutions
                   </span>
                 </div>
-                <span style={{ fontSize: '9px', color: '#6e7880', fontFamily: 'Manrope, sans-serif', letterSpacing: '0.08em' }}>
+                <span style={{ fontSize: '9px', color: '#6e7880', fontFamily: 'Inter, sans-serif', letterSpacing: '0.08em' }}>
                   © 2025 Free Digital Solutions — Tous droits réservés
                 </span>
               </div>

@@ -7,22 +7,32 @@ import Services from './components/Services';
 import CaseStudies from './components/CaseStudies';
 import Contact from './components/Contact';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton';
-// import TrainingPage from './components/Pages/TrainingPage';
 import PreselectionForm from './components/Pages/PreselectionForm';
 import MainLayout from './Layout/MainLayout';
 import LegalNotice from './components/Pages/LegalNotice';
 import PrivacyPolicy from './components/Pages/PrivacyPolicy';
-import HomeServicesSections from './components/Home';
+
 import Testimonials from './components/Testimonial';
-import Ecosystem from './components/Ecosystem';
+import PartnersMarquee from './components/PartnersMarquee';
+import StatsBar from './components/StatsBar';
+import PathSwitcher from './components/PathSwitcher';
+import ProblemStatement from './components/ProblemStatement';
+import AgencyCTA from './components/AgencyCTA';
 import NotFound from './components/Pages/NotFound';
 import ReceiptGenerator from './components/Pages/ReceiptGenerator';
 import ConversionTechniques from './components/Pages/ConversionTechniques';
 import GrowthPlaybook from './components/Pages/GrowthPlaybook';
 import PsychologyLearning from './components/Pages/psychologyTriggers';
-// import TrainingPage2 from './components/Pages/TrainingPage2';
 import SuggestionBox from './components/Pages/SuggestionBox';
 import CMTrainingHero from './components/CMTrainingHero';
+import CurriculumTicker from './components/CurriculumTicker';
+import TrainingProblem from './components/TrainingProblem';
+import TrainingTransformation from './components/TrainingTransformation';
+import TrainingModules from './components/TrainingModules';
+import TrainingPricingTeaser from './components/TrainingPricingTeaser';
+import TrainingFAQ from './components/TrainingFAQ';
+import TrainingFinalCTA from './components/TrainingFinalCTA';
+import TrainingScenario from './components/TrainingScenario';
 import CMCurriculumPage from './components/Pages/CMCurriculumPage';
 import CMProgramsPage from './components/Pages/CMProgramsPage';
 import ScrollToTop from './components/ScrollToTop';
@@ -45,20 +55,50 @@ function App() {
         <>
             {appLoading && <BrandLoader onComplete={() => setAppLoading(false)} />}
             <Router>
-                <ScrollToTop />
+                <ScrollToTop trainingVersion="legacy" />
                 <Routes>
                     {/* ═══ Pages publiques ═══ */}
                     <Route
                         path="/"
                         element={
                             <MainLayout scrolled={scrolled}>
-                                <CMTrainingHero />
-                                <Hero />
-                                <HomeServicesSections />
-                                <Services />
-                                <Testimonials />
-                                <Ecosystem />
-                                <Contact />
+                                <main>
+                                    <CMTrainingHero />
+                                    <CurriculumTicker />
+                                    <TrainingProblem />
+                                    <Testimonials variant="training" />
+                                    <TrainingTransformation />
+                                    <TrainingModules />
+                                    <TrainingScenario />
+                                    <PartnersMarquee />
+                                    <TrainingPricingTeaser />
+                                    <TrainingFAQ />
+                                    <TrainingFinalCTA />
+                                    <StatsBar variant="training" />
+                                    <PathSwitcher to="agency" />
+                                </main>
+                                <FloatingWhatsAppButton />
+                            </MainLayout>
+                        }
+                    />
+                    <Route
+                        path="/agence"
+                        element={
+                            <MainLayout scrolled={scrolled}>
+                                <main>
+                                    <Hero />
+                                    <CurriculumTicker
+                                        translationKey="agencyTicker"
+                                        dotColor="bg-rose-400/50"
+                                        glowColor="via-rose-500/15"
+                                        borderColor="border-rose-500/15"
+                                    />
+                                    <ProblemStatement />
+                                    <Services agency />
+                                    <Testimonials variant="agency" />
+                                    <AgencyCTA />
+                                    <Contact agency />
+                                </main>
                                 <FloatingWhatsAppButton />
                             </MainLayout>
                         }
@@ -106,7 +146,7 @@ function App() {
                     <Route
                         path="/legal-notice"
                         element={
-                            <MainLayout scrolled={scrolled} >
+                            <MainLayout scrolled={scrolled}>
                                 <LegalNotice />
                             </MainLayout>
                         }
@@ -215,9 +255,7 @@ function App() {
                     {/* ═══ 404 ═══ */}
                     <Route
                         path="*"
-                        element={
-                            <NotFound />
-                        }
+                        element={<NotFound />}
                     />
                 </Routes>
             </Router>
@@ -226,4 +264,3 @@ function App() {
 }
 
 export default App;
-

@@ -1,18 +1,20 @@
 import { Mail, Linkedin, Send, Facebook, Github, Phone, CheckCircle, AlertCircle, Loader } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { trackJourney } from '../lib/journeyAnalytics';
 
-export default function Contact() {
+export default function Contact({ agency = false }: { agency?: boolean }) {
     const { t } = useTranslation();
 
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-    const formRef = useRef<HTMLFormElement>(null);
+    const pending = useRef(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (status === 'sending' || status === 'success') return;
+        if (pending.current || status === 'success') return;
 
+        pending.current = true;
         setStatus('sending');
 
         try {
@@ -26,21 +28,25 @@ export default function Contact() {
                     name: formData.name,
                     email: formData.email,
                     message: formData.message,
-                    _subject: `Nouveau message de ${formData.name}`,
+                    ...(agency ? { source: 'community_agence' } : {}),
+                    _subject: agency ? '[Agence] Nouvelle demande de projet' : `Nouveau message de ${formData.name}`,
                 }),
             });
 
             if (res.ok) {
                 setStatus('success');
                 setFormData({ name: '', email: '', message: '' });
-                setTimeout(() => setStatus('idle'), 5000);
+                if (agency) trackJourney('agency_lead_submit', { source: 'community_agence' });
+                else setTimeout(() => setStatus('idle'), 5000);
             } else {
                 setStatus('error');
-                setTimeout(() => setStatus('idle'), 4000);
+                if (!agency) setTimeout(() => setStatus('idle'), 4000);
             }
         } catch {
             setStatus('error');
-            setTimeout(() => setStatus('idle'), 4000);
+            if (!agency) setTimeout(() => setStatus('idle'), 4000);
+        } finally {
+            pending.current = false;
         }
     };
 
@@ -54,7 +60,7 @@ export default function Contact() {
     const isDisabled = status === 'sending' || status === 'success';
 
     return (
-        <section id="contact" className="py-24 relative overflow-hidden">
+        <section id="contact" tabIndex={-1} className="py-24 relative overflow-hidden scroll-mt-24">
             {/* Ambient blobs Playbook */}
             <div className="absolute top-1/4 -left-24 w-[420px] h-[420px] rounded-full bg-violet-600/10 blur-[110px] pointer-events-none" />
             <div className="absolute bottom-1/4 -right-24 w-[420px] h-[420px] rounded-full bg-cyan-500/10 blur-[110px] pointer-events-none" />
@@ -74,14 +80,14 @@ export default function Contact() {
                     </div>
 
                     <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6 text-foreground">
-                        {t('contact.titlePrefix')}{' '}
+                        {t(agency ? 'journeys.agency.contactPrefix' : 'contact.titlePrefix')}{' '}
                         <span className="italic bg-gradient-to-r from-violet-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
-                            {t('contact.titleGradient')}
+                            {t(agency ? 'journeys.agency.contactAccent' : 'contact.titleGradient')}
                         </span>
-                        ?
+                        {!agency && '?'}
                     </h2>
                     <p className="font-body text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-                        {t('contact.description')}
+                        {t(agency ? 'journeys.agency.contactDescription' : 'contact.description')}
                     </p>
                     <div className="w-24 h-1 bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 mx-auto rounded-full mt-6" />
                 </div>
@@ -158,7 +164,6 @@ export default function Contact() {
                     {/* ── Colonne droite — Formulaire ── */}
                     <div>
                         <form
-                            ref={formRef}
                             onSubmit={handleSubmit}
                             className="relative bg-card/70 backdrop-blur-sm border border-cyan-500/20 rounded-3xl p-8 space-y-5 shadow-sm"
                         >
@@ -213,7 +218,7 @@ export default function Contact() {
                                     disabled={isDisabled}
                                     value={formData.message}
                                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                    placeholder={t('contact.form.messagePlaceholder')}
+                                    placeholder={t(agency ? 'journeys.agency.contactPlaceholder' : 'contact.form.messagePlaceholder')}
                                     className="w-full px-4 py-3 bg-background border border-input rounded-2xl font-body text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/50 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed resize-none"
                                 />
                             </div>
@@ -227,19 +232,19 @@ export default function Contact() {
                                 {status === 'sending' && (
                                     <>
                                         <Loader size={18} className="animate-spin" />
-                                        Envoi en cours…
+                                        {t('journeys.form.sending')}
                                     </>
                                 )}
                                 {status === 'success' && (
                                     <>
                                         <CheckCircle size={18} />
-                                        Message envoyé !
+                                        {t('journeys.form.sent')}
                                     </>
                                 )}
                                 {status === 'error' && (
                                     <>
                                         <AlertCircle size={18} />
-                                        Réessayer
+                                        {t('journeys.form.retry')}
                                     </>
                                 )}
                                 {status === 'idle' && (
@@ -252,20 +257,20 @@ export default function Contact() {
 
                             {/* Feedback messages */}
                             {status === 'success' && (
-                                <div className="flex items-start gap-3 p-4 bg-emerald-500/10 border border-emerald-500/25 rounded-xl text-emerald-600 text-sm">
+                                <div role="status" className="flex items-start gap-3 p-4 bg-emerald-500/10 border border-emerald-500/25 rounded-xl text-emerald-600 text-sm">
                                     <CheckCircle size={17} className="flex-shrink-0 mt-0.5" />
                                     <div>
-                                        <p className="font-semibold mb-0.5">Votre message a bien été envoyé !</p>
-                                        <p className="text-emerald-600/70 text-xs">Je vous répondrai dans les plus brefs délais.</p>
+                                        <p className="font-semibold mb-0.5">{t('journeys.form.success')}</p>
+                                        <p className="text-emerald-600/70 text-xs">{t('journeys.form.next')}</p>
                                     </div>
                                 </div>
                             )}
                             {status === 'error' && (
-                                <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/25 rounded-xl text-red-600 text-sm">
+                                <div role="alert" className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/25 rounded-xl text-red-600 text-sm">
                                     <AlertCircle size={17} className="flex-shrink-0 mt-0.5" />
                                     <div>
-                                        <p className="font-semibold mb-0.5">Une erreur est survenue</p>
-                                        <p className="text-red-600/70 text-xs">Réessayez ou contactez-nous directement par email.</p>
+                                        <p className="font-semibold mb-0.5">{t('journeys.form.error')}</p>
+                                        <p className="text-red-600/70 text-xs">{t('journeys.form.help')}</p>
                                     </div>
                                 </div>
                             )}

@@ -193,9 +193,8 @@ export default function ConversionTechniques() {
     <section className="min-h-screen py-20 px-4 font-sans">
       {/* Google Fonts */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
-        .font-display { font-family: 'Syne', sans-serif; }
-        .font-body { font-family: 'DM Sans', sans-serif; }
+        .font-display { font-family: 'Instrument Serif', Georgia, serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
         .letter-card { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .letter-card:hover { transform: translateY(-4px) scale(1.02); }
         .letter-card.active { transform: translateY(-6px) scale(1.04); }

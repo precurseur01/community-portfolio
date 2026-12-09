@@ -126,9 +126,8 @@ export default function GrowthPlaybook() {
     return (
         <div className="min-h-screen font-sans overflow-x-hidden">
             <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
-        .font-serif { font-family: 'Playfair Display', serif; }
-        .font-body { font-family: 'DM Sans', sans-serif; }
+        .font-serif { font-family: 'Instrument Serif', Georgia, serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
 
         .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
         .reveal.visible { opacity: 1; transform: translateY(0); }

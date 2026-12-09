@@ -11,14 +11,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        // Body: DM Sans (lecture, UI)
-        sans: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        // Display: Playfair Display (titres éditoriaux — harmonisé avec /growth)
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        // Alias serif pour compat avec les classes font-serif existantes dans /growth
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        // Alias body pour compat avec font-body existant dans /growth
-        body: ['"DM Sans"', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif'],
+        serif: ['Space Grotesk', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

@@ -21,7 +21,7 @@ export default function BrandLoader({ onComplete }: { onComplete?: () => void })
         transition: 'opacity 0.6s ease',
         opacity: fadeOut ? 0 : 1,
         pointerEvents: fadeOut ? 'none' : 'all',
-        fontFamily: "'Manrope', sans-serif",
+        fontFamily: "'Inter', sans-serif",
       }}
     >
       {/* Grid overlay */}

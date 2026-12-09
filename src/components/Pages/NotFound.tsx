@@ -59,9 +59,8 @@ export default function NotFound() {
         <div className="relative min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 overflow-hidden flex flex-col items-center justify-center font-sans">
 
             <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
         .font-mono-display { font-family: 'Space Mono', monospace; }
-        .font-body { font-family: 'DM Sans', sans-serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
 
         /* ── GRID bg ── */
         .grid-bg {

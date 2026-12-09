@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { ArrowRight, Calendar, Cloud, Award, Globe } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { trainingOrigin } from '../../data/trainingFunnel';
+import { trackJourney } from '../../lib/journeyAnalytics';
 import { useTranslation } from 'react-i18next';
 
 // ─── Data ───────────────────────────────────────────────────────────────────
@@ -50,14 +52,14 @@ const tierStyles: Record<string, { badge: React.CSSProperties; card: React.CSSPr
   },
 };
 
-function ProgramCard({ program, compact = false, icon }: { program: Program; compact?: boolean; icon?: React.ReactNode }) {
+function ProgramCard({ program, compact = false, icon, guided, onApply }: {
+  program: Program; compact?: boolean; icon?: React.ReactNode; guided: boolean; onApply: () => void;
+}) {
   const { t } = useTranslation();
   const s = tierStyles[program.tier];
   const isPremium = program.tier === 'elite' || program.tier === 'empire';
   const textColor = isPremium ? '#ffffff' : 'hsl(var(--foreground))';
   const mutedColor = isPremium ? 'rgba(255,255,255,0.6)' : 'hsl(var(--muted-foreground))';
-  const navigate = useNavigate();
-
   return (
     <div
       className="group flex flex-col rounded-2xl p-5 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl relative"
@@ -86,7 +88,7 @@ function ProgramCard({ program, compact = false, icon }: { program: Program; com
 
       <h3
         className={`font-bold mb-2 ${compact ? 'text-base' : 'text-xl'}`}
-        style={{ color: textColor, fontFamily: "'Space Grotesk', sans-serif" }}
+        style={{ color: textColor, fontFamily: "'Inter', sans-serif" }}
       >
         {program.name}
       </h3>
@@ -112,11 +114,11 @@ function ProgramCard({ program, compact = false, icon }: { program: Program; com
 
         {/* CTA */}
         <button
-          onClick={() => navigate('/preselection')}
+          onClick={onApply}
           className="w-full py-2.5 rounded-xl font-bold text-sm transition-all active:scale-95 hover:opacity-90 flex items-center justify-center gap-1.5"
           style={{ background: 'linear-gradient(135deg, #09A9E3, #50BC74, #FF8C42)', color: '#ffffff' }}
         >
-          {t('programs.register')}
+          {t(guided ? 'journeys.training.apply' : 'programs.register')}
           <ArrowRight size={14} />
         </button>
       </div>
@@ -126,9 +128,15 @@ function ProgramCard({ program, compact = false, icon }: { program: Program; com
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 
-export default function CMProgramsPage() {
+export default function CMProgramsPage({ guided = false }: { guided?: boolean }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const origin = trainingOrigin(useLocation().state);
+
+  function apply() {
+    if (guided) trackJourney('training_cta_click', { ...origin, placement: 'programs', version: 'guided' });
+    navigate('/preselection', guided ? { state: origin } : undefined);
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -269,7 +277,7 @@ export default function CMProgramsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {presentialPrograms.map((p) => (
-            <ProgramCard key={p.name} program={p} />
+            <ProgramCard key={p.name} program={p} guided={guided} onApply={apply} />
           ))}
         </div>
       </section>
@@ -301,7 +309,7 @@ export default function CMProgramsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             {onlinePrograms.map((p) => (
-              <ProgramCard key={p.name} program={p} compact icon={<Cloud size={16} style={{ color: '#09A9E3' }} />} />
+              <ProgramCard key={p.name} program={p} guided={guided} onApply={apply} compact icon={<Cloud size={16} style={{ color: '#09A9E3' }} />} />
             ))}
           </div>
         </div>
@@ -319,7 +327,7 @@ export default function CMProgramsPage() {
 
           <div className="relative z-10">
             <h2 className="text-3xl sm:text-4xl font-extrabold mb-4"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              style={{ fontFamily: "'Inter', sans-serif" }}>
               {t('programs.ctaTitle')}
             </h2>
             <p className="text-lg mb-10 opacity-80 max-w-xl mx-auto">
@@ -327,17 +335,17 @@ export default function CMProgramsPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
-                onClick={() => navigate('/preselection')}
+                onClick={apply}
                 className="px-8 py-4 rounded-full font-bold text-lg shadow-lg transition-all active:scale-95 hover:shadow-xl"
                 style={{ background: 'linear-gradient(135deg, #09A9E3, #50BC74, #FF8C42)', color: '#ffffff' }}
               >
-                {t('programs.talkToExpert')}
+                {t(guided ? 'journeys.training.apply' : 'programs.talkToExpert')}
               </button>
-              <button
-                className="px-8 py-4 rounded-full font-bold text-lg border-2 border-white/30 transition-all hover:bg-white/10"
-              >
-                {t('programs.downloadBrochure')}
-              </button>
+              {!guided && (
+                <button className="px-8 py-4 rounded-full font-bold text-lg border-2 border-white/30 transition-all hover:bg-white/10">
+                  {t('programs.downloadBrochure')}
+                </button>
+              )}
             </div>
           </div>
         </div>

@@ -1,4 +1,338 @@
 {
+  "trainingFunnel": {
+    "pageTitle": "Community Manager Training | Free Digital Solutions",
+    "chooseProfile": "Choose your training goal",
+    "heroTitle": "Learn community management",
+    "profiles": {
+      "reconversion": {
+        "headline": "by building a first project",
+        "description": "Learn to review a social page, plan your posts and explain your decisions in a portfolio you can bring to an interview.",
+        "deliverable": "A short audit, a content calendar and sample posts whose objectives you can explain."
+      },
+      "freelance": {
+        "headline": "to launch your freelance work",
+        "description": "Learn to identify what a prospect needs, define the scope and present a proposal with clear deliverables.",
+        "deliverable": "A proposal that explains what you will deliver, what the work covers and how you will review the results."
+      },
+      "activite": {
+        "headline": "to structure your client work",
+        "description": "Connect your actions to client goals, measure what you do and present clear recommendations.",
+        "deliverable": "A report that connects your content to a client goal and suggests what to test next."
+      }
+    },
+    "session": {
+      "announced": "Session announced for {{date}}",
+      "future": "Next session · date to be confirmed"
+    },
+    "practice": {
+      "title": "What you’ll learn to produce",
+      "exerciseTitle": "Exercise · Help customers contact a shop",
+      "exercise": "A shop shows its products on Instagram and takes orders on WhatsApp. What goal would you set, what call to action would you write, and what would you measure?",
+      "showAnswer": "See a worked example",
+      "goal": {
+        "label": "Goal",
+        "value": "Receive WhatsApp enquiries from people who want to check availability or place an order."
+      },
+      "cta": {
+        "label": "Call to action",
+        "value": "Message us on WhatsApp to check availability and place your order."
+      },
+      "metric": {
+        "label": "Measurement",
+        "value": "Track clicks to WhatsApp and count enquiries received separately. A click and an enquiry are different steps."
+      }
+    },
+    "program": {
+      "title": "How you’ll learn",
+      "label": "Community Manager curriculum",
+      "evaluation": "Conditions vary by course option",
+      "practice": "Practical exercises",
+      "strategy": {
+        "title": "Strategy and audience",
+        "output": "Review a page, identify its audience and choose a communication goal."
+      },
+      "content": {
+        "title": "Content and AI",
+        "output": "Build a calendar and create posts suited to your goal and channel."
+      },
+      "measurement": {
+        "title": "Campaigns and measurement",
+        "output": "Choose a relevant metric, review the results and propose an adjustment."
+      },
+      "conversion": {
+        "title": "Conversion and sales",
+        "output": "Create a page with a clear action and measure how clicks turn into enquiries. The curriculum lists this as a bonus module."
+      }
+    },
+    "offer": {
+      "title": "Course options and listed prices",
+      "inPerson": "In-person training",
+      "durationLabel": "Duration",
+      "scheduleLabel": "Schedule",
+      "startDuration": "3 months",
+      "boostDuration": "2 months",
+      "conditions": "The in-person schedule uses Cameroon time. The team confirms the course option for the session, the venue or how to access the training.",
+      "followUp": "Before you enrol, the team explains the equipment, support, assessment and payment terms for your chosen option.",
+      "alternatives": "Compare the other listed prices"
+    },
+    "faq": {
+      "title": "Questions before you apply",
+      "level": {
+        "question": "Can I start without experience?",
+        "answer": "The curriculum covers community management fundamentals. Tell us your goal when you apply so the team can guide you towards a suitable option."
+      },
+      "equipment": {
+        "question": "Is a phone enough?",
+        "answer": "Requirements depend on the exercises and course option. If you lack a computer or have limited internet access, discuss this with the team before choosing."
+      },
+      "certificate": {
+        "question": "What will I receive at the end?",
+        "answer": "Ask the team what credential is issued, who issues it and how it is assessed for the option you are considering."
+      },
+      "application": {
+        "question": "Do I have to pay to apply?",
+        "answer": "You can submit your application without a payment. The team then contacts you about the enrolment terms."
+      }
+    },
+    "application": {
+      "title": "Ready to apply?",
+      "noPayment": "Applying does not require a payment at this stage.",
+      "nextSteps": "Tell us your goal and preferred format, and give us your WhatsApp number. The team reviews your application and contacts you about the course option and next steps."
+    },
+    "form": {
+      "title": "Community Manager application",
+      "step": "Step {{step}} of 2 · {{title}}",
+      "project": "Your goal",
+      "contact": "Your contact details",
+      "objective": "Your main goal",
+      "format": "Preferred format",
+      "choose": "Choose an answer",
+      "notSure": "Discuss with the team",
+      "phoneHint": "Enter your country calling code and WhatsApp number.",
+      "optionalEmail": "Email address (optional)",
+      "continue": "Continue",
+      "sending": "Sending…",
+      "submit": "Submit my application",
+      "privacy": "Privacy",
+      "received": "Your application has been sent",
+      "receivedNext": "The team will review your application and contact you on WhatsApp about next steps.",
+      "backHome": "Back to the training page",
+      "errors": {
+        "phone": "Check your WhatsApp number and country calling code.",
+        "required": "Complete the required fields to continue.",
+        "send": "The application could not be sent. Your answers are still here, and you can try again."
+      }
+    },
+    "version": {
+      "undo": "Undo changes",
+      "redo": "Use the new version again"
+    }
+  },
+  "journeys": {
+    "training": {
+      "nav": "Get trained",
+      "switch": "I’d rather get training",
+      "apply": "Apply for training",
+      "testimonials": {
+        "sectionTitle1": "Their first",
+        "sectionTitle2": "clients",
+        "sectionDescription": "Learners who started from zero and landed their first contracts before the end of the program.",
+        "cta": "I want this result",
+        "quotes": [
+          {
+            "name": "Sophie M.",
+            "job": "Former medical secretary",
+            "week": "1st client · week 8",
+            "quote": "I was afraid I wasn’t legitimate. By week 8, I had signed my first contract at {{amount}}/month.",
+            "stat": "/month · 1st contract"
+          },
+          {
+            "name": "Karim D.",
+            "job": "Law student, career change",
+            "week": "1st client · week 10",
+            "quote": "I managed social media for small shops without being paid. After the training I structured my offer and signed two recurring clients.",
+            "stat": "recurring clients"
+          },
+          {
+            "name": "Nadine F.",
+            "job": "Stay-at-home mom, career change",
+            "week": "1st client · week 6",
+            "quote": "Six weeks. That’s all it took to land my first retail client. I never thought it was possible that fast."
+          },
+          {
+            "name": "Thomas B.",
+            "job": "Former delivery driver",
+            "week": "1st client · week 9",
+            "quote": "The training gave me a clear method. By the end of the program I had a client at {{amount}}/month and a second one being signed.",
+            "stat": "/month end of program"
+          },
+          {
+            "name": "Amina K.",
+            "job": "Hairdresser, extra income",
+            "week": "1st client · week 9",
+            "quote": "I wanted extra income. Now I manage the social media for three beauty salons on top of my own.",
+            "stat": "salon clients"
+          },
+          {
+            "name": "Pierre L.",
+            "job": "Sales rep, employed",
+            "week": "1st client · week 7",
+            "quote": "My employer was looking for a CM. I offered to do it on top of my job, then found a freelance client. Double income, same schedule.",
+            "stat": "signed contracts"
+          }
+        ]
+      },
+      "stats": {
+        "studentsLabel": "learners trained",
+        "clientsLabel": "landed a 1st client",
+        "completionLabel": "completion rate",
+        "weeksLabel": "weeks on average"
+      },
+      "problem": {
+        "eyebrow": "The reality",
+        "title1": "You want to start,",
+        "title2": "but you're stuck",
+        "description": "Most people who want to make a living from community management don't have a talent problem — they have a method problem and a first-client problem.",
+        "points": [
+          {
+            "title": "You're working for free",
+            "description": "You manage social media for friends or family without being paid, without knowing how to structure an offer or set a rate."
+          },
+          {
+            "title": "You don't know where to start",
+            "description": "Strategy, content, ads, tools — you don't know the right order to learn them in or how to turn that into a steady income."
+          },
+          {
+            "title": "The available training doesn't convince you",
+            "description": "Too expensive, too theoretical, with no real support. You're looking for a method that leads to a first client, not just a certificate."
+          }
+        ]
+      },
+      "pricingTeaser": {
+        "eyebrow": "Plans",
+        "title1": "5 plans,",
+        "title2": "one for every goal",
+        "noPayment": "No payment required to apply",
+        "cta": "Compare all plans",
+        "plans": [
+          { "name": "Starter", "desc": "CM fundamentals at your own pace" },
+          { "name": "Growth", "desc": "With progress tracking and feedback" },
+          { "name": "Pro", "desc": "1-on-1 coaching + certification", "badge": "Popular" }
+        ],
+        "more": "+ Elite & Empire plans with intensive coaching"
+      },
+      "scenario": {
+        "eyebrow": "Mini-test · 2 questions",
+        "step": "Question {{current}} of 2",
+        "q1": {
+          "tag": "Situation 1",
+          "intro": "You're a CM. Aicha asks for your advice.",
+          "situation": "Aicha sells clothes and perfume locally. She wants to launch online — she's torn between Facebook, Instagram, WhatsApp and TikTok.",
+          "question": "Where do you recommend she starts?",
+          "options": [
+            "Facebook — to reach as many people as possible right away",
+            "TikTok — it's the fastest-growing platform right now",
+            "Instagram for the audience + WhatsApp to convert into sales",
+            "WhatsApp only — start small with her existing contacts"
+          ],
+          "correctIndex": 2,
+          "explanation": "Instagram builds visibility (Reels, visuals, Stories). WhatsApp closes the sale — interested people message directly. That's the Awareness → Conversion duo for local commerce."
+        },
+        "q2": {
+          "tag": "Situation 2 · 2 months later",
+          "intro": "Aicha posts every day. Zero clients.",
+          "situation": "She has 4 hours a day to dedicate to her online activity. She thinks she needs to create even more content for things to take off.",
+          "question": "What do you tell her?",
+          "options": [
+            "She's right — posting more often will eventually pay off",
+            "Improve visual quality before increasing frequency",
+            "70% of her time engaging with her target, 30% creating content",
+            "Switch platform — Instagram is too saturated to start on"
+          ],
+          "correctIndex": 2,
+          "explanation": "The 70/30 rule: a pro CM spends more time engaging their target than creating. Interaction builds trust and trust creates sales — not content volume."
+        },
+        "results": {
+          "title": "Your score",
+          "s0": {
+            "label": "The programme is made for you.",
+            "text": "These two reflexes — choosing the right platform, then allocating your time strategically — are exactly what you build in the programme from the first weeks.",
+            "cta": "Apply now"
+          },
+          "s1": {
+            "label": "You have the instinct. The method is missing.",
+            "text": "One right reflex out of two is already a strong signal. The programme structures what you feel intuitively and teaches you to apply it with precision.",
+            "cta": "Get the method · Apply now"
+          },
+          "s2": {
+            "label": "You already think like a CM.",
+            "text": "2 out of 2 on the first try. Imagine what you can accomplish after 12 weeks of intensive practice with a real structured programme behind you.",
+            "cta": "Join the next cohort"
+          }
+        }
+      },
+      "finalCta": {
+        "eyebrow": "Ready to start?",
+        "title1": "Join the next",
+        "title2": "cohort",
+        "noPayment": "No payment required · Team responds within 24h",
+        "cta": "Apply now",
+        "whatsapp": "Ask a question on WhatsApp"
+      }
+    },
+    "agency": {
+      "nav": "Your brand",
+      "switch": "I want the agency to help grow my brand",
+      "cta": "Tell us about your project",
+      "serviceCta": "Ask about this service",
+      "projects": "See our work",
+      "and": "and",
+      "contactPrefix": "Let’s talk about",
+      "contactAccent": "your project",
+      "contactDescription": "Tell us about your business and what you want to achieve. We’ll reply by email to discuss your needs and agree on next steps.",
+      "contactPlaceholder": "What’s your goal? Tell us about your business and, if you like, include a link to your website or social channels.",
+      "pathSwitcher": {
+        "question": "Representing a brand?",
+        "cta": "Discover the agency"
+      },
+      "problem": {
+        "eyebrow": "The problem",
+        "title1": "You post, but",
+        "title2": "it doesn’t convert",
+        "description": "Visibility without strategy generates neither leads nor revenue.",
+        "points": [
+          {
+            "title": "You post every day, with no results",
+            "description": "Regular content that doesn’t engage, generates no leads and doesn’t sell."
+          },
+          {
+            "title": "You don’t have time to manage everything",
+            "description": "Social media, creation, campaigns, analysis — impossible to master alone while staying focused on your core business."
+          },
+          {
+            "title": "You want results, not likes",
+            "description": "Vanity metrics don’t pay the bills. You need campaigns that convert into real clients."
+          }
+        ]
+      },
+      "finalCta": {
+        "title1": "Ready to take your brand",
+        "title2": "to the next level?",
+        "description": "Tell us about your project. We reply within 24h to arrange a discovery call.",
+        "primary": "Tell us about your project",
+        "secondary": "See our work"
+      }
+    },
+    "form": {
+      "sending": "Sending…",
+      "sent": "Message sent",
+      "retry": "Try again",
+      "success": "Your message has been sent.",
+      "next": "We’ll reply to the email address you provided.",
+      "error": "Your message could not be sent.",
+      "help": "Your entries are still here. Try again or contact us directly by email."
+    }
+  },
   "nav": {
     "home": "Home",
     "about": "About",
@@ -301,6 +635,33 @@
       }
     }
   },
+  "curriculumTicker": {
+    "label": "On the program",
+    "items": [
+      "Build a community that generates revenue",
+      "Create content that stops the scroll — and sells",
+      "Use AI as leverage, not a gadget",
+      "Launch profitable ad campaigns from day one",
+      "Turn followers into paying clients",
+      "Build pages that convert",
+      "Read your numbers and make the right decisions",
+      "Pitch, negotiate, close — with confidence",
+      "Manage and grow a digital presence from A to Z",
+      "Be a different version of yourself in 2027"
+    ]
+  },
+  "agencyTicker": {
+    "items": [
+      "Identify what's really holding your brand's growth back",
+      "Define a positioning that makes you unforgettable in your market",
+      "Build a coherent visual and editorial identity across all channels",
+      "Produce content that tells stories, engages and converts",
+      "Build a community that actively advocates for your brand",
+      "Attract the right clients at the right time with the right messages",
+      "Turn brand awareness into measurable revenue",
+      "Go from a known brand to a desired brand"
+    ]
+  },
   "preselectionForm": {
     "title": "Community Manager Preselection",
     "sessionInfo": "Session on <1>October 07, 2026</1>",
@@ -367,11 +728,34 @@
       "non": "No"
     },
     "submitButton": "Submit my application",
-    "timeEstimate": "≈ 2 minutes",
+    "timeEstimate": "≈ 2–3 minutes",
     "stepIndicator": "Step {{current}} of {{total}}",
     "next": "Continue",
     "previous": "Back",
     "stepIncomplete": "Complete the fields to continue.",
+    "optional": "Optional",
+    "stepLabels": ["Goal", "Contact", "Profile", "Commitment"],
+    "leftPanel": {
+      "eyebrow": "Training · CM",
+      "heading": "Application",
+      "benefitsTitle": "What awaits you",
+      "benefits": [
+        "12 weeks of intensive practice",
+        "Personalized support per cohort",
+        "Lifetime access to platform & resources",
+        "Official certificate of completion"
+      ]
+    },
+    "trustQuote": "\"I landed my first client 3 weeks after finishing the programme.\"",
+    "trustAuthor": "— Fatima K., January 2026 cohort",
+    "payFeesNon": "No problem — several flexible payment options are available. Contact us before finalising your application.",
+    "payFeesNonCta": "See payment options on WhatsApp",
+    "payFeesNonMessage": "Hello, I'm interested in the CM training but would need more info on the available payment options. Thank you!",
+    "successTimeline": [
+      "Review of your application within 24–48h",
+      "Qualification call on WhatsApp",
+      "Confirmation of your spot and payment details"
+    ],
     "scarcityTitle": "Session seats",
     "scarcityRemaining": "Only {{count}} seats left out of {{total}}",
     "scarcityLastPlaces": "Last seats available",
@@ -380,37 +764,32 @@
     "sending": "Sending…",
     "sent": "Application sent!",
     "retry": "Retry",
-    "successTitle": "🎉 Application received, {{name}}!",
+    "successTitle": "Application received, {{name}}!",
     "successBody": "Your application has arrived. We're reviewing your profile and will reach out on WhatsApp very soon.",
     "whatsappCta": "Chat on WhatsApp now",
     "whatsappHint": "Get the full program + payment options in 2 minutes",
-    "whatsappMessage": "Hello, I just submitted my application for the Community Manager training (October 07, 2026 session). I'd like to receive the full program and the available payment methods to reserve my spot. Thank you!",
+    "whatsappMessage": "Hello, I just submitted my application for the Community Manager training (January 13, 2027 session). I'd like to receive the full program and the available payment methods to reserve my spot. Thank you!",
     "errorTitle": "Something went wrong",
     "errorBody": "Try again or contact us directly on WhatsApp at +237 670616710.",
     "steps": {
       "1": {
-        "title": "Your goal",
-        "desc": "A quick question to get started.",
+        "title": "Where do you want to go?",
+        "desc": "Your answer shapes your path.",
         "encouragement": "Let's start with the essentials"
       },
       "2": {
-        "title": "Your profile",
-        "desc": "Help us get to know you better.",
+        "title": "Stay connected",
+        "desc": "We reach you as soon as we decide.",
         "encouragement": "Great, you're moving fast"
       },
       "3": {
-        "title": "Your skills",
-        "desc": "Practical situation and creativity.",
-        "encouragement": "Halfway there"
+        "title": "Your profile",
+        "desc": "We tailor the support to your level.",
+        "encouragement": "Almost there — just one more step"
       },
       "4": {
-        "title": "Your commitment",
-        "desc": "Your motivation and availability.",
-        "encouragement": "Just two steps left"
-      },
-      "5": {
-        "title": "Your contact info",
-        "desc": "So we can reach you after review.",
+        "title": "Real-world test",
+        "desc": "Test your CM instinct.",
         "encouragement": "Final stretch!"
       }
     }
@@ -569,12 +948,26 @@
     ]
   },
   "cmTraining": {
-    "label": "🎓 CM Academy Premium",
+    "label": "CM Academy Premium",
     "headline": {
-      "prefix": "Become a profitable ",
-      "highlight": "Community Manager in 12 weeks"
+      "prefix": "Become a Community Manager earning ",
+      "highlight": "300€/month in 12 weeks",
+      "objection": "— even with zero experience"
     },
+    "subhead": "The only 1:1 coaching program that walks you through to your first paid client.",
     "description": "Master AI, content and paid ads to launch your own social media business and build a community that buys — or resell that expertise to companies ready to pay top dollar.",
+    "pillar1": "12 weeks",
+    "pillar2": "15 spots max",
+    "pillar3": "First client in 90 days",
+    "proofLine": "7 cohorts · 100+ graduates",
+    "spotsLeft": "12 spots remaining",
+    "responseTime": "Response within 24h",
+    "slide1Caption": "100% hands-on training",
+    "slide1Sub": "Real projects from week 1",
+    "slide2Caption": "Live 1:1 coaching",
+    "slide2Sub": "Personalized guidance at every step",
+    "slide3Caption": "98% land their first client",
+    "slide3Sub": "Before the program ends",
     "nextSession": "Next session: {{date}}",
     "limitedPlaces": "Limited spots (15 participants max) for ultra-personalized coaching.",
     "viewProgram": "View the program",
@@ -588,11 +981,66 @@
     "liveSuccess": "Live Success",
     "nextSessionLabel": "Next session",
     "satisfaction": "Satisfaction",
-    "modulesTitle": "Our training modules",
+    "modulesTitle": "What you master by the end",
     "viewFullProgram": "See full program",
     "intensiveProgram": "Intensive program covering from strategy (Module 1) to monetization (Module 7).",
     "discoverFormulas": "Discover plans",
     "date": "OCTOBER 07, 2026",
+    "countdown": {
+      "label": "Spots close in",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Min",
+      "seconds": "Sec"
+    },
+    "certification": "Professional certification",
+    "guarantee": "Satisfaction guaranteed",
+    "support": "1:1 coaching included",
+    "ratingLabel": "Student rating",
+    "transformEyebrow": "Concrete results",
+    "transformTitle": "The transformation in 12 weeks",
+    "transformBefore1": "{{zero}} in CM income",
+    "transformAfter1": "{{amount}}+ / month",
+    "transformBefore2": "0 clients",
+    "transformAfter2": "First client in 90 days",
+    "transformBefore3": "Complete beginner",
+    "transformAfter3": "Certified CM",
+    "paths": {
+      "selector": "I am...",
+      "reconversion": {
+        "label": "I'm switching careers",
+        "headline": {
+          "prefix": "Go from a crushing job to CM",
+          "highlight": "in 12 weeks",
+          "objection": "— your first clients before the end of the program"
+        },
+        "subhead": "The only training with 1:1 coaching that walks you to your first paid client — even if you start from zero.",
+        "ctaLabel": "Reserve my spot",
+        "proofPoint": "your first {{amount}} before the end of the program"
+      },
+      "freelance": {
+        "label": "I'm launching freelance",
+        "headline": {
+          "prefix": "Launch your freelance CM business and",
+          "highlight": "work from anywhere",
+          "objection": "— first client in 12 weeks"
+        },
+        "subhead": "The method to land your first recurring clients and break free from employment — in 12 weeks flat.",
+        "ctaLabel": "Launch my freelance",
+        "proofPoint": "first recurring client before the end · total freedom"
+      },
+      "activite": {
+        "label": "I'm growing my business",
+        "headline": {
+          "prefix": "Structure your CM business,",
+          "highlight": "raise your rates",
+          "objection": "— and charge what you're worth"
+        },
+        "subhead": "The training that turns your hands-on experience into a structured offer to attract premium clients — in 12 weeks.",
+        "ctaLabel": "Grow my business",
+        "proofPoint": "position yourself to charge premium rates · premium clients"
+      }
+    },
     "modules": {
       "fundamentals": {
         "title": "Community Management Fundamentals",
@@ -826,6 +1274,8 @@
   },
   "ecosystem": {
     "eyebrow": "Our ecosystem",
+    "partnersLabel": "Certified partners",
+    "platformsLabel": "Platforms we master",
     "title": "A complete ecosystem",
     "titleHighlight": "for your success",
     "subtitle": "Strategic partners guaranteeing the quality of your journey — from certification to equipment, through production.",

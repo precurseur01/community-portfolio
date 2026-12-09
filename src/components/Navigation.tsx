@@ -8,10 +8,11 @@ import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import Img from '../constants/img';
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import UserMenu from './auth/UserMenu';
 import { useTheme } from '../context/ThemeContext';
+import { trackJourney } from '../lib/journeyAnalytics';
 
 interface NavigationProps {
   scrolled: boolean;
@@ -73,6 +74,8 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
   const { theme, toggleTheme } = useTheme();
   const { t } = useTranslation();
   const location = useLocation();
+  const onAgencyPage = location.pathname.replace(/\/$/, '') === '/agence';
+  const onTrainingPage = location.pathname === '/';
   const [isOpen, setIsOpen] = useState(false);
   const [playbook, setPlaybook] = useState(false);
   const [servicesDropdown, setServicesDropdown] = useState(false);
@@ -100,7 +103,8 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
   }, []);
 
   const navLinks = [
-    { name: t('nav.home'), href: '/', delay: 'delay-75', shortcut: '1' },
+    { name: t('journeys.training.nav'), href: '/', delay: 'delay-75', shortcut: '1' },
+    { name: t('journeys.agency.nav'), href: '/agence', delay: 'delay-100', shortcut: '5' },
     { name: t('nav.about'), href: '/about', delay: 'delay-100', shortcut: '2' },
     { name: t('nav.projects'), href: '/projects', delay: 'delay-150', shortcut: '3' },
     { name: t('nav.contact'), href: '/contact', delay: 'delay-200', shortcut: '4' },
@@ -194,7 +198,7 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
                       />
                     )}
                     <span
-                      className={`relative z-10 transition-colors duration-200 ${
+                      className={`relative z-10 whitespace-nowrap transition-colors duration-200 ${
                         active
                           ? 'text-foreground'
                           : 'text-foreground/60 group-hover:text-foreground'
@@ -493,7 +497,7 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
 
               {navLinks.map((link, index) => (
                 <NavLink
-                  key={link.name}
+                  key={link.href}
                   to={link.href}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
@@ -690,13 +694,18 @@ export default function Navigation({ scrolled, onOpenLogin, onOpenSignup }: Navi
                 </div>
               )}
 
-              <a
-                href="#contact"
-                onClick={() => setIsOpen(false)}
+              <Link
+                to={onAgencyPage ? '#contact' : onTrainingPage ? '/preselection' : '/contact'}
+                state={onTrainingPage ? { source: 'training_home' } : undefined}
+                onClick={() => {
+                  setIsOpen(false);
+                  if (onAgencyPage) trackJourney('agency_cta_click', { placement: 'mobile_menu' });
+                  if (onTrainingPage) trackJourney('training_cta_click', { placement: 'mobile_menu' });
+                }}
                 className="block w-full px-8 py-4 bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 rounded-2xl font-body font-semibold text-white text-center hover:shadow-2xl hover:shadow-violet-500/40 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
               >
-                {t('nav.cta')}
-              </a>
+                {t(onAgencyPage ? 'journeys.agency.cta' : onTrainingPage ? 'journeys.training.apply' : 'nav.cta')}
+              </Link>
               <p className="font-body text-center text-sm text-muted-foreground italic">{t('nav.tagline')}</p>
             </div>
           </div>

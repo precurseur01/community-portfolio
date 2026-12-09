@@ -1,30 +1,11 @@
 import { Target, Palette, TrendingUp, Megaphone, Zap, ArrowRight, Code, GraduationCap, Video, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { trackJourney } from '../lib/journeyAnalytics';
 
-
-// Définition du type pour un service
-interface Service {
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-  titleKey: string;
-  subtitleKey?: string;
-  descriptionKey: string;
-  color: string;
-  featuresKeys?: string[];
-  priceKey?: string;
-  priceRangeKey?: string;
-}
-
-
-export default function Services() {
+export default function Services({ agency = false }: { agency?: boolean }) {
   const { t } = useTranslation();
-
-  const navigate = useNavigate();
-
-  // Tous les "En savoir plus" redirigent vers la page Contact (comportement unifié)
-  const handleLearnMore = (_service: Service, _index: number) => {
-    navigate('/contact');
-  };
+  const contactHref = agency ? '#contact' : '/contact';
 
   // Palette Playbook — 4 couleurs rotatives (violet / cyan / emerald / amber)
   const services = [
@@ -158,6 +139,7 @@ export default function Services() {
     */
     {
       icon: Code,
+      training: true,
       titleKey: 'services.service10.title',
       subtitleKey: 'services.service10.subtitle',
       descriptionKey: 'services.service10.description',
@@ -176,6 +158,7 @@ export default function Services() {
     },
     {
       icon: GraduationCap,
+      training: true,
       titleKey: 'services.service7.title',
       subtitleKey: 'services.service7.subtitle',
       descriptionKey: 'services.service7.description',
@@ -214,7 +197,7 @@ export default function Services() {
 
 
   return (
-    <section id="services" className="py-24 relative overflow-hidden">
+    <section id="services" className="py-24 relative overflow-hidden scroll-mt-24" tabIndex={-1}>
       {/* Ambient blobs Playbook */}
       <div className="absolute top-1/4 -left-24 w-[420px] h-[420px] rounded-full bg-violet-600/8 blur-[110px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-24 w-[420px] h-[420px] rounded-full bg-cyan-500/8 blur-[110px] pointer-events-none" />
@@ -244,11 +227,11 @@ export default function Services() {
 
         {/* Services grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {services.map((service, index) => {
+          {services.filter(service => !agency || !service.training).map((service) => {
             const Icon = service.icon;
             return (
               <div
-                key={index}
+                key={service.titleKey}
                 className={`group relative bg-card/60 backdrop-blur-sm border ${service.border} ${service.hover} rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${service.glow}`}
               >
                 {/* Gradient top bar (signature /growth) */}
@@ -275,16 +258,13 @@ export default function Services() {
                   </ul>
 
                   <div className="pt-4 border-t border-border">
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleLearnMore(service, index);
-                      }}
+                    <Link to={contactHref}
+                      onClick={agency ? () => trackJourney('agency_cta_click', { placement: 'service_card' }) : undefined}
                       className={`${service.accent} hover:opacity-80 flex items-center gap-2 text-sm font-body font-medium group-hover:gap-3 transition-all`}
                     >
-                      {t('services.learnMore')}
+                      {t(agency ? 'journeys.agency.serviceCta' : 'services.learnMore')}
                       <ArrowRight size={16} />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -294,13 +274,13 @@ export default function Services() {
 
         {/* CTA */}
         <div className="text-center">
-          <a
-            href="/contact"
+          <Link to={contactHref}
+            onClick={agency ? () => trackJourney('agency_cta_click', { placement: 'services' }) : undefined}
             className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-2xl font-body font-semibold text-white hover:shadow-2xl hover:shadow-violet-500/40 hover:-translate-y-0.5 transition-all duration-300 text-lg"
           >
-            {t('services.cta')}
+            {t(agency ? 'journeys.agency.cta' : 'services.cta')}
             <ArrowRight size={20} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

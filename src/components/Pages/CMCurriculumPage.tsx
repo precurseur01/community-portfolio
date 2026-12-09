@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle, ArrowRight, Star, Award, Users } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { trainingOrigin, upcomingTrainingDate } from '../../data/trainingFunnel';
+import { trackJourney } from '../../lib/journeyAnalytics';
 import { useTranslation } from 'react-i18next';
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
-export default function CMCurriculumPage() {
-  const { t } = useTranslation();
+export default function CMCurriculumPage({ guided = false }: { guided?: boolean }) {
+  const { t, i18n } = useTranslation();
+  const origin = trainingOrigin(useLocation().state);
+  const date = upcomingTrainingDate(i18n.resolvedLanguage ?? i18n.language);
   const [activeModule, setActiveModule] = useState('module-1');
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const navigate = useNavigate();
@@ -125,10 +129,10 @@ export default function CMCurriculumPage() {
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
           <span className="inline-block mb-5 px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-widest"
             style={{ background: 'rgba(9,169,227,0.3)', color: '#A8E6CF', border: '1px solid rgba(168,230,207,0.4)' }}>
-            {t('curriculum.label')}
+            {t(guided ? 'trainingFunnel.program.label' : 'curriculum.label')}
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-5 leading-tight"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+            style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
             {t('curriculum.heroTitle')}
           </h1>
           <p className="text-lg text-blue-100 mb-8 max-w-2xl mx-auto leading-relaxed">
@@ -137,11 +141,11 @@ export default function CMCurriculumPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <div className="flex items-center gap-2 text-white/80 text-sm font-medium">
               <Award size={16} style={{ color: '#A8E6CF' }} />
-              <span>{t('curriculum.certification')}</span>
+              <span>{t(guided ? 'trainingFunnel.program.evaluation' : 'curriculum.certification')}</span>
             </div>
             <div className="flex items-center gap-2 text-white/80 text-sm font-medium">
               <Users size={16} style={{ color: '#A8E6CF' }} />
-              <span>{t('curriculum.privateCommunity')}</span>
+              <span>{t(guided ? 'trainingFunnel.program.practice' : 'curriculum.privateCommunity')}</span>
             </div>
           </div>
         </div>
@@ -253,28 +257,35 @@ export default function CMCurriculumPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
-              onClick={() => navigate('/preselection')}
+              onClick={() => {
+                if (guided) trackJourney('training_cta_click', { ...origin, placement: 'curriculum', version: 'guided' });
+                navigate('/preselection', guided ? { state: origin } : undefined);
+              }}
               className="px-10 py-4 rounded-xl font-bold text-white text-lg shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5 active:scale-95 flex items-center gap-2"
               style={{ background: 'linear-gradient(135deg, #09A9E3, #50BC74, #FF8C42)' }}
             >
-              {t('curriculum.signupNow')}
+              {t(guided ? 'journeys.training.apply' : 'curriculum.signupNow')}
               <ArrowRight size={18} />
             </button>
-            <button
-              className="px-10 py-4 rounded-xl font-bold border-2 text-lg transition-all hover:opacity-80"
-              style={{ borderColor: '#09A9E3', color: '#09A9E3' }}
-            >
-              {t('curriculum.downloadBrochure')}
-            </button>
+            {!guided && (
+              <button
+                className="px-10 py-4 rounded-xl font-bold border-2 text-lg transition-all hover:opacity-80"
+                style={{ borderColor: '#09A9E3', color: '#09A9E3' }}
+              >
+                {t('curriculum.downloadBrochure')}
+              </button>
+            )}
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            {t('curriculum.nextCohort', { date: t('cmTraining.date') })}
+            {guided
+              ? date ? t('trainingFunnel.session.announced', { date }) : t('trainingFunnel.session.future')
+              : t('curriculum.nextCohort', { date: t('cmTraining.date') })}
           </p>
         </div>
       </section>
 
       {/* ── Floating Rating Badge ── */}
-      <div className="fixed bottom-6 right-6 z-40 hidden md:block">
+      {!guided && <div className="fixed bottom-6 right-6 z-40 hidden md:block">
         <div className="bg-card/95 backdrop-blur-md rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-border">
           <div className="w-11 h-11 rounded-full flex items-center justify-center bg-primary/15">
             <Star size={20} style={{ color: '#09A9E3' }} fill="#09A9E3" />
@@ -288,7 +299,7 @@ export default function CMCurriculumPage() {
             </div>
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

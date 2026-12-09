@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AnimatedBadge from './animation/AnimatedBadge';
 import Img from '../constants/img';
+import { trackJourney } from '../lib/journeyAnalytics';
 
 
 export default function Hero() {
@@ -93,27 +95,37 @@ export default function Hero() {
           <p className="font-body text-lg sm:text-xl text-white/80 mb-10 max-w-3xl mx-auto leading-relaxed">
             {t('hero.descriptionMiddle')}{' '}
             <span className="text-emerald-400 font-medium">{t('hero.descriptionStrong')}</span>,{' '}
-            <span className="text-cyan-400 font-medium">{t('hero.descriptionHuman')}</span> et{' '}
+            <span className="text-cyan-400 font-medium">{t('hero.descriptionHuman')}</span> {t('journeys.agency.and')}{' '}
             <span className="text-violet-300 font-medium">{t('hero.descriptionHigh')}</span>{' '}
             {t('hero.descriptionSuffix')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-            <button
-              onClick={() => (window.location.href = '#services')}
-              className="group px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-2xl font-body font-semibold hover:shadow-2xl hover:shadow-violet-500/40 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 text-white"
-            >
-              {t('hero.cta.services')}
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-4">
             <a
               href="#contact"
+              onClick={() => trackJourney('agency_cta_click', { placement: 'hero' })}
+              className="group px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-2xl font-body font-semibold hover:shadow-2xl hover:shadow-violet-500/40 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 text-white"
+            >
+              {t('journeys.agency.cta')}
+              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </a>
+
+            <a
+              href="#services"
               className="px-8 py-4 bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl font-body font-medium text-white/90 hover:bg-white/10 hover:border-white/25 transition-all duration-300"
             >
-              {t('hero.cta.contact')}
+              {t('hero.cta.services')}
             </a>
           </div>
+
+          <Link
+            to="/"
+            onClick={() => trackJourney('journey_switch', { from: 'agency', to: 'training' })}
+            className="inline-flex items-center gap-1 text-sm text-white/60 hover:text-white/90 underline underline-offset-4 transition-colors"
+          >
+            {t('journeys.training.switch')}
+            <ArrowRight size={13} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 

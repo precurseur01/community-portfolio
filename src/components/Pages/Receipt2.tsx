@@ -150,7 +150,7 @@ const Receipt: React.FC<ReceiptProps> = ({ data, montantLettre }) => {
     return (
         <div
             style={{
-                fontFamily: "'Sora', 'Segoe UI', sans-serif",
+                fontFamily: "'Inter', 'Segoe UI', sans-serif",
                 background: "#fff",
                 width: "210mm",
                 minHeight: "297mm",
@@ -493,7 +493,7 @@ const BlankReceipt2: React.FC = () => {
   const prefix = `FRD-${year}-`
   return (
     <div style={{
-        fontFamily: "'Sora', 'Segoe UI', sans-serif",
+        fontFamily: "'Inter', 'Segoe UI', sans-serif",
         background: "#fff",
         width: "210mm",
         minHeight: "297mm",
@@ -754,14 +754,10 @@ const ReceiptGenerator = ({ setReceipts }: ProfessionalReceiptProps) => {
                 minHeight: "100vh",
                 background: "linear-gradient(135deg, #0f3460 0%, #16213e 100%)",
                 padding: "32px 20px",
-                fontFamily: "'Sora', 'Segoe UI', sans-serif",
+                fontFamily: "'Inter', 'Segoe UI', sans-serif",
             }}
         >
 
-            <link
-                href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap"
-                rel="stylesheet"
-            />
 
 
             {/* ── FORM CARD ── */}

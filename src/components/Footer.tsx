@@ -62,36 +62,6 @@ export default function Footer() {
 
   return (
     <footer className="bg-card/80 backdrop-blur-xl border-t border-border text-foreground/70">
-      <div className="relative py-20 overflow-hidden border-y border-border bg-gradient-to-br from-primary/5 via-background to-accent/5">
-        <div className="max-w-[1280px] mx-auto px-6">
-          <div className="text-center mb-14">
-            <h3 className="text-2xl sm:text-3xl font-bold text-foreground">{t("footer.processTitle")}</h3>
-            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-sm sm:text-base">{t("footer.processSubtitle")}</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="group bg-secondary/20 backdrop-blur-lg border border-border rounded-2xl p-6 hover:border-blue-500/40 transition duration-300 hover:-translate-y-2">
-              <div className="text-primary text-3xl font-bold mb-4">01</div>
-              <h4 className="text-foreground font-semibold mb-3">{t("footer.step1")}</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">{t("footer.step1Desc")}</p>
-            </div>
-            <div className="group bg-secondary/20 backdrop-blur-lg border border-border rounded-2xl p-6 hover:border-emerald-500/40 transition duration-300 hover:-translate-y-2">
-              <div className="text-accent text-3xl font-bold mb-4">02</div>
-              <h4 className="text-foreground font-semibold mb-3">{t("footer.step2")}</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">{t("footer.step2Desc")}</p>
-            </div>
-            <div className="group bg-secondary/20 backdrop-blur-lg border border-border rounded-2xl p-6 hover:border-blue-500/40 transition duration-300 hover:-translate-y-2">
-              <div className="text-primary text-3xl font-bold mb-4">03</div>
-              <h4 className="text-foreground font-semibold mb-3">{t("footer.step3")}</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">{t("footer.step3Desc")}</p>
-            </div>
-            <div className="group bg-secondary/20 backdrop-blur-lg border border-border rounded-2xl p-6 hover:border-emerald-500/40 transition duration-300 hover:-translate-y-2">
-              <div className="text-accent text-3xl font-bold mb-4">04</div>
-              <h4 className="text-foreground font-semibold mb-3">{t("footer.step4")}</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">{t("footer.step4Desc")}</p>
-            </div>
-          </div>
-        </div>
-      </div>
       {/* ── SECTION PRINCIPALE ── */}
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
