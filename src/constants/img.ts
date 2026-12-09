@@ -17,6 +17,9 @@ import ifpit from "../assets/img/ifpit.png"
 import hero_cm_1 from "../assets/img/hero_cm_1.png"
 import hero_cm_2 from "../assets/img/hero_cm_2.png"
 import hero_cm_3 from "../assets/img/hero_cm_3.png"
+import slide_reconversion from "../assets/img/img_1.jpg"
+import slide_freelance from "../assets/img/img_2.png"
+import slide_activite from "../assets/img/img_3.jfif"
 
 // Partners
 import partnerIfpit from "../assets/partnerlogo/ifpit.png";
@@ -61,6 +64,9 @@ const Img = {
     hero_cm_1,
     hero_cm_2,
     hero_cm_3,
+    slide_reconversion,
+    slide_freelance,
+    slide_activite,
     partnerIfpit,
     partnerPixiris,
     partnerFreetech,

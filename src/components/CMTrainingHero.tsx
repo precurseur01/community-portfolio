@@ -34,21 +34,9 @@ export default function CMTrainingHero() {
 
 
     const slides = [
-        {
-            src: Img.hero_cm_1,
-            captionKey: 'cmTraining.slide1Caption',
-            subKey: 'cmTraining.slide1Sub',
-        },
-        {
-            src: Img.hero_cm_2,
-            captionKey: 'cmTraining.slide2Caption',
-            subKey: 'cmTraining.slide2Sub',
-        },
-        {
-            src: Img.hero_cm_3,
-            captionKey: 'cmTraining.slide3Caption',
-            subKey: 'cmTraining.slide3Sub',
-        },
+        { src: Img.slide_reconversion, captionKey: 'cmTraining.slide1Caption', subKey: 'cmTraining.slide1Sub' },
+        { src: Img.slide_freelance,    captionKey: 'cmTraining.slide2Caption', subKey: 'cmTraining.slide2Sub' },
+        { src: Img.slide_activite,     captionKey: 'cmTraining.slide3Caption', subKey: 'cmTraining.slide3Sub' },
     ];
 
     return (
@@ -257,7 +245,7 @@ export default function CMTrainingHero() {
                     >
                         {/* Slider principal */}
                         <div
-                            className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl"
+                            className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl"
                             style={{ boxShadow: '0 24px 64px rgba(124,58,237,0.18)' }}
                         >
                             {slides.map((slide, idx) => (
@@ -270,18 +258,20 @@ export default function CMTrainingHero() {
                                         alt={t(slide.captionKey)}
                                         className="w-full h-full object-cover"
                                     />
-                                    {/* Gradient overlay fort en bas */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-
-                                    {/* Caption de conversion sur chaque slide */}
-                                    <div className="absolute bottom-14 left-5 right-5">
-                                        <p className="font-serif text-xl italic text-white font-bold leading-tight">
-                                            {t(slide.captionKey)}
-                                        </p>
-                                        <p className="font-body text-sm text-white/75 mt-0.5">
-                                            {t(slide.subKey)}
-                                        </p>
-                                    </div>
+                                    {/* Gradient + caption masqués sur slide 2 (texte déjà dans l'image) */}
+                                    {idx !== 1 && (
+                                        <>
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                                            <div className="absolute bottom-14 left-5 right-5">
+                                                <p className="font-serif text-xl italic text-white font-bold leading-tight">
+                                                    {t(slide.captionKey)}
+                                                </p>
+                                                <p className="font-body text-sm text-white/75 mt-0.5">
+                                                    {t(slide.subKey)}
+                                                </p>
+                                            </div>
+                                        </>
+                                    )}
                                 </div>
                             ))}
 
@@ -297,13 +287,13 @@ export default function CMTrainingHero() {
                             </div>
                         </div>
 
-                        {/* Badge TOP RIGHT — statut live */}
-                        <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-md rounded-full px-3 py-1.5 flex items-center gap-1.5 border border-white/10">
+                        {/* Badge Live — gauche sur slide 2, droite sinon */}
+                        <div className={`absolute top-4 ${currentSlide === 1 ? 'left-4' : 'right-4'} bg-black/70 backdrop-blur-md rounded-full px-3 py-1.5 flex items-center gap-1.5 border border-white/10`}>
                             <div className="w-2 h-2 rounded-full animate-pulse bg-emerald-400" />
                             <span className="text-xs font-bold text-white">Live · {t('cmTraining.date')}</span>
                         </div>
 
-                        {/* Badge BOTTOM LEFT — places restantes (scarcité capacité) */}
+                        {/* Badge BOTTOM LEFT — places restantes */}
                         <div className="absolute -bottom-4 left-4 bg-card/95 backdrop-blur-md border border-[#FF8C42]/30 rounded-2xl px-4 py-3 shadow-xl flex items-center gap-2.5">
                             <AlertCircle size={16} className="text-[#FF8C42] flex-shrink-0" />
                             <div>
